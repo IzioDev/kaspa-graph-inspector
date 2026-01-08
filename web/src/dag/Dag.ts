@@ -57,7 +57,8 @@ export default class Dag {
 
         // This sets TweenJS to use requestAnimationFrame.
         // Without it, it uses setTimeout, which makes
-        // animations not as smooth as they should be
+        // animations not as smooth as they should be.
+        // We use RAF_SYNCHED to sync with PIXI's ticker.
         Ticker.timingMode = Ticker.RAF;
     }
 
@@ -84,6 +85,8 @@ export default class Dag {
         this.application.stage.addChild(this.timelineContainer);
 
         this.application.start();
+
+        document.addEventListener("visibilitychange", this.handleVisibilityChange, false);
 
         resolveDataSource()
             .then(dataSource => {
@@ -148,6 +151,15 @@ export default class Dag {
         }
     }
 
+    private handleVisibilityChange = () => {
+        if (document.hidden) {
+            window.clearTimeout(this.currentTickId);
+            this.currentTickId = undefined;
+        } else {
+            this.run();
+        }
+    }
+
     private resizeIfRequired = () => {
         if (this.currentWidth !== this.getDisplayWidth()
             || this.currentHeight !== this.getDisplayHeight()) {
@@ -197,6 +209,7 @@ export default class Dag {
 
     private run = () => {
         window.clearTimeout(this.currentTickId);
+        this.currentTickId = undefined;
         this.tick();
     }
 
@@ -575,6 +588,7 @@ export default class Dag {
     }
 
     stop = () => {
+        document.removeEventListener("visibilitychange", this.handleVisibilityChange);
         if (this.application) {
             this.application.stop();
         }

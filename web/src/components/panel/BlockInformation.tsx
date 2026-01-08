@@ -8,6 +8,7 @@ import ContentTooltip from "./block-information/tooltip/Content";
 import { explorerAddress } from "../../addresses";
 import { BlockInformation as BlockInformationModel } from "../../model/BlockInformation";
 import React from "react";
+import { hideDaaScore } from "../../options";
 
 const InfoDivider = () => <Divider sx={{backgroundColor: 'text.secondary', mt: '4px', mb: '4px'}}/>
 
@@ -264,13 +265,17 @@ const BlockInformation = React.forwardRef<typeof Box, BlockInformationProps>(
                                         </LeftTypography>
                                     </ListItem>
 
-                                    <InfoDivider/>
-
-                                    <ListItem itemKey="block-daa-score" label="Block DAA Score" tooltip={blockDAAScoreTooltip}>
-                                        <LeftTypography variant="body1">
-                                            {blockDAAScore}
-                                        </LeftTypography>
-                                    </ListItem>
+                                    {!hideDaaScore &&
+                                        <>
+                                            <InfoDivider/>
+                                            <ListItem itemKey="block-daa-score" label="Block DAA Score"
+                                                      tooltip={blockDAAScoreTooltip}>
+                                                <LeftTypography variant="body1">
+                                                    {blockDAAScore}
+                                                </LeftTypography>
+                                            </ListItem>
+                                        </>
+                                    }
                                 </List>
                             }
                         </Box>

@@ -4,5 +4,7 @@ declare module '@createjs/core' {
         static set timingMode(timingMode: string)
 
         static get RAF(): string
+        
+        static get RAF_SYNCHED (): string
     }
 }

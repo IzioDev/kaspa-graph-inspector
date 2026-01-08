@@ -9,6 +9,8 @@ import ScaleButtons from "./ScaleButtons";
 import TrackButton from "./TrackButton";
 import { Params } from "../../Params";
 
+import { hideLogo } from "../../options";
+
 const Sidebar = ({ dag, appConfig, params }: { dag: Dag, appConfig: AppConfig | null, params: Params }) => {
     const [isTrackingState, setTrackingState] = useState(true);
     const [isHavingConnectionIssuesState, setHavingConnectionIssuesState] = useState(false);
@@ -40,7 +42,7 @@ const Sidebar = ({ dag, appConfig, params }: { dag: Dag, appConfig: AppConfig | 
                 alignItems: 'center',
                 gap: '12px',
             }}>
-                <KaspaLogo appConfig={appConfig} params={params} withLinkToKGI={!params.interactive} />
+                {!hideLogo && <KaspaLogo appConfig={appConfig} params={params} withLinkToKGI={!params.interactive} />}
             </Box>
 
             <ZoomItem visible={isHavingConnectionIssuesState}>

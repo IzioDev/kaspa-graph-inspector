@@ -1,6 +1,7 @@
 import * as PIXI from "pixi.js-legacy";
 import { Ease, Tween } from "@createjs/tweenjs";
 import { theme } from "./Theme";
+import { hideDaaScore } from "../options";
 
 const heightTextures: { [key: string]: PIXI.RenderTexture } = {};
 
@@ -138,7 +139,7 @@ export default class HeightSprite extends PIXI.Container {
     }
 
     getTextValue = (): number => {
-        return (this.daaScore !== 0 ? this.daaScore : this.blockHeight);
+        return ((!hideDaaScore && this.daaScore !== 0) ? this.daaScore : this.blockHeight);
     }
 
     setDAAScoreClickedListener = (daaScoreClickedListener: (daaScore: number) => void) => {

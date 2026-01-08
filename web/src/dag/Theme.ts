@@ -31,6 +31,7 @@ export interface EdgeLayout {
 export interface Theme {
     components: {
         block: {
+            lines: string;
             roundingRadius: number;
             blue: BlockLayout;
             red: BlockLayout;
@@ -115,6 +116,7 @@ export interface Theme {
 export const lightTheme: Theme = {
     components: {
         block: {
+            lines: "#ED2752",
             roundingRadius: 10,             // Stas original: 10
             blue: {
                 color: {
@@ -201,7 +203,7 @@ export const lightTheme: Theme = {
             },
             highlighted: {
                 parent: {
-                    color: 0xaaaaaa,        // Stas original: 0x6be39f
+                  color: 0xED2752,
                     // normal
                     lineWidth: 8,           // Stas original: 4
                     arrowRadius: 10,         // Stas original: 6
@@ -322,64 +324,61 @@ export const lightTheme: Theme = {
 export const darkTheme: Theme = {
     components: {
         block: {
-            roundingRadius: 10,             // Stas original: 10
+            lines: "#ED2752",
+
+            roundingRadius: 10,
             blue: {
                 color: {
-                    main: 0x5581AA,         // Stas original: 0xb4cfed,
-                    highlight: 0x85a2c1,    // Stas original: 0x49849e
-                    // https://fffuel.co/cccolor/ - 0x5581AA - Tint palette 3
-                    contrastText: 0xffffff, // Stas original: 0x666666  
+                    main: 0x49EACB, // rgb(73 234 203)
+                    highlight: 0xa4f2e2,
+                    contrastText: 0x231F20,
                 },
                 border: {
-                    color: 0x2b2b2b,        // Stas original: 0xaaaaaa
-                    width: 0.0,             // Stas original: 3
+                    color: 0x2b2b2b,
+                    width: 0.0,
                 },
             },
             red: {
                 color: {
-                    main: 0xB34D50,         // Stas original: 0xfc606f
-                    highlight: 0xa06765,    // Stas original: 0x9e4949
-                    // https://fffuel.co/cccolor/ - 0xB34D50 - Tone palette 5
-                    contrastText: 0xffffff, // Stas original: 0x666666   
+                    main: 0xED2752, // rgb(237 39 82)
+                    highlight: 0xf58ca1,
+                    contrastText: 0xffffff,
                 },
                 border: {
-                    color: 0x2b2b2b,        // Stas original: 0xaaaaaa
-                    width: 0.0,             // Stas original: 3
+                    color: 0x2b2b2b,
+                    width: 0.0,
                 },
             },
             gray: {
                 color: {
-                    main: 0xdcdcdc,         // Stas original: 0xf5faff
-                    // https://fffuel.co/cccolor/ - #f5f5f5 - Shade palette 1 - #dcdcdc
-                    highlight: 0x949494,    // Stas original: 0x78869e
-                    // https://fffuel.co/cccolor/ - #f5f5f5 - Shade palette 4
-                    contrastText: 0x666666, // Stas original: 0x666666
+                    main: 0x888888,
+                    highlight: 0xaaaaaa,
+                    contrastText: 0x231F20,
                 },
                 border: {
-                    color: 0x2b2b2b,        // Stas original: 0xaaaaaa
-                    width: 0.0,             // Stas original: 3
+                    color: 0x2b2b2b,
+                    width: 0.0,
                 },
             },
             focus: {
-                alpha: 0.6,                 // Stas original: 1.0
-                lineWidth: 10,              // Stas original: 5
-                offset: 24,                 // Stas original: 11
+                alpha: 0.8,
+                lineWidth: 10,
+                offset: 24,
             },
             highlight: {
-                alpha: 0.6,                 // Stas original: 1.0
-                lineWidth: 5,               // Stas original: 5
-                offset: 13,                 // Stas original: 11
+                alpha: 0.7,
+                lineWidth: 8,
+                offset: 13,
             },
             scale: {
-                default: 1.0,               // Stas original: 0.9
-                hover: 1.1,                 // Stas original: 1.0
+                default: 1.0,
+                hover: 1.1,
             },
             text: {
                 fontFamily: 'Red Hat Mono, "Lucida Console", "Courier"',
-                // Stas original: '"Lucida Console", "Courier", Red Hat Mono'
-                fontWeight: "bold",         // Stas original: "bold"
+                fontWeight: "bold",
                 multiplier: {
-                    size: 0.26,             // Stas original: 0.25
+                    size: 0.26,
                 },
                 minFontSize: 14,
                 maxFontSize: 18,
@@ -388,7 +387,7 @@ export const darkTheme: Theme = {
         },
 
         dag: {
-            backgroundColor: 0x2b2b2b,      // Stas original: 0xffffff
+            backgroundColor: 0x231F20,
             headMinRightMargin: 120,
             scaling: {
                 referenceBlockSize: 88,
@@ -397,47 +396,41 @@ export const darkTheme: Theme = {
 
         edge: {
             normal: {
-                color: 0x787878,            // https://fffuel.co/cccolor/ - #aaaaaa - Shade palette 3 - #787878
-                lineWidth: 2,               // Stas original: 2
-                arrowRadius: 5,             // Stas original: 4
+                color: 0x447777,
+                lineWidth: 2,
+                arrowRadius: 5,
             },
             virtualChain: {
-                color: 0x48759d,            // Stas original: 0xb4cfed
-                // https://fffuel.co/cccolor/ - #5581AA - Shade palette 1 - #48759d
-                lineWidth: 8,               // Stas original: 4
-                arrowRadius: 10,             // Stas original: 6
+              color: 0xED2752,
+                lineWidth: 8,
+                arrowRadius: 10,
             },
             highlighted: {
                 parent: {
-                    color: 0x787878,        // Stas original: 0x6be39f
-                    // normal
-                    lineWidth: 8,           // Stas original: 4
-                    arrowRadius: 10,         // Stas original: 6
+                    color: 0xED2752,
+                    lineWidth: 10,
+                    arrowRadius: 12,
                 },
                 child: {
-                    color: 0x787878,        // Stas original: 0x6be39f
-                    // normal
-                    lineWidth: 8,           // Stas original: 4
-                    arrowRadius: 10,         // Stas original: 6
+                    color: 0xa4f2e2,
+                    lineWidth: 10,
+                    arrowRadius: 12,
                 },
                 selected: {
-                    color: 0xb3b3b3,        // Stas original: 0x4de3bb
-                    // https://fffuel.co/pppalette/ - #787878 - Tint palette 5 - #b3b3b3
-                    lineWidth: 8,           // Stas original: 6
-                    arrowRadius: 10,         // Stas original: 8
+                    color: 0x49EACB,
+                    lineWidth: 10,
+                    arrowRadius: 12,
                 },
                 virtualChain: {
                     parent: {
-                        color: 0x48759d,    // Stas original: 0x7ce0e6,
-                        // virtualChain
-                        lineWidth: 11,       // Stas original: 6
-                        arrowRadius: 11,     // Stas original: 8
+                        color: 0xa4f2e2,
+                        lineWidth: 12,
+                        arrowRadius: 12,
                     },
                     child: {
-                        color: 0x48759d,    // Stas original: 0x7ce0e6,
-                        // virtualChain
-                        lineWidth: 11,      // Stas original: 6
-                        arrowRadius: 11,     // Stas original: 8
+                        color: 0xa4f2e2,
+                        lineWidth: 12,
+                        arrowRadius: 12,
                     },
                 },
                 markRadius: 6,
@@ -447,19 +440,16 @@ export const darkTheme: Theme = {
 
         height: {
             color: {
-                main: 0xf7f7f7,             // Stas original: 0xf7f9fa
-                // NOT USED
-                highlight: 0x3b3b3b,        // Stas original: 0xe8e8e8
-                // https://fffuel.co/cccolor/ - #2b2b2b - Tint palette 1 - #3b3b3b
-                contrastText: 0x777777,     // Stas original: 0x777777
+                main: 0xf7f7f7,
+                highlight: 0x3b3b3b,
+                contrastText: 0xaaaaaa,
             },
             text: {
                 fontFamily: '"Verdana", "Arial", "Helvetica", sans-serif',
-                // Stas original: '"Verdana", "Arial", "Helvetica", sans-serif'
-                fontWeight: "normal",       // Stas original: "normal"
+                fontWeight: "normal",
                 multiplier: {
-                    size: 0.25,             // Stas original: 0.15
-                    bottomMargin: 0.5,      // Stas original: 0.5
+                    size: 0.25,
+                    bottomMargin: 0.5,
                     marginX: 1.25,
                 },
                 minFontSize: 12,
@@ -470,12 +460,12 @@ export const darkTheme: Theme = {
         },
 
         timeline: {
-            maxBlocksPerHeight: 12,         // Stas original: 12
+            maxBlocksPerHeight: 12,
             multiplier: {
-                marginX: 2.0,               // Stas original: 2.0
+                marginX: 2.0,
                 minMarginY: 1.0,
             },
-            visibleHeightRangePadding: 2,   // Stas original: 2
+            visibleHeightRangePadding: 2,
         },
     },
 
@@ -487,39 +477,38 @@ export const darkTheme: Theme = {
         palette: {
             mode: 'dark',
             primary: {
-                main: "#adc1de" // https://fffuel.co/cccolor/ - #175676 - Cooler palette 7 - #6490c3 - Tint palette 5 - #adc1de
+                main: "#49eacb"
             },
             secondary: {
-                main: "#a1e0eb" // https://fffuel.co/cccolor/ - #26c6da - Tint palette 5 
+                main: "#ed2752"
             },
             background: {
-                paper: "#3b3b3b" // https://fffuel.co/cccolor/ - #2b2b2b - Tint palette 1 - #3b3b3b
+                paper: "#332c2e"
             },
-
             brand: {
                 logo: {
-                    main: "#70C7BA",
-                    contrastText: "#1a1a1a",
+                    main: "#49eacb",
+                    contrastText: "#231F20",
                 },
             },
             block: {
                 blue: {
-                    main: "#5581AA",
-                    dark: "#1f5278", // https://fffuel.co/cccolor/ - #5581AA - Shade palette 4
-                    light: "#95adc8" // https://fffuel.co/cccolor/ - #5581AA - Tint palette 4
+                    main: "#49eacb",
+                    dark: "#00EACB",
+                    light: "#a4f2e2"
                 },
                 red: {
-                    main: "#B34D50",
-                    dark: "#82212a", // https://fffuel.co/cccolor/ - #B34D50 - Shade palette 4
-                    light: "#d48d8b" // https://fffuel.co/cccolor/ - #B34D50 - Tint palette 4
+                    main: "#ed2752",
+                    dark: "#a31b38",
+                    light: "#f58ca1"
                 },
                 gray: {
-                    main: "#aaaaaa",
+                    main: "#888888",
                 },
             },
             tooltip: {
                 background: {
-                    main: "#3b3b3b"
+                    main: "#332c2e"
                 },
                 border: {
                     main: "#888888"
@@ -532,7 +521,7 @@ export const darkTheme: Theme = {
 export function setTheme(themeType: ThemeType) {
     switch (themeType) {
         case ThemeTypeConst.LIGHT: {
-            theme = lightTheme;
+            theme = darkTheme;
             break;
         }
         case ThemeTypeConst.DARK: {
